@@ -45,6 +45,10 @@ npm run dev
 
 > Feed interactions are local prototypes and do not sync between users. Media upload, server-side reactions, moderation, and real-time updates are still pending.
 
+## Full product scope
+
+See [PRODUCT_ROADMAP.md](./PRODUCT_ROADMAP.md) for the Telegram-style messaging/community capabilities, X-style social capabilities, original EMP features, platform foundations, and staged delivery plan. This roadmap describes the target product; it does not imply that unimplemented services are already live.
+
 ## Planned phases
 
 1. Foundation and responsive UI
