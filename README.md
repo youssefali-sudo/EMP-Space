@@ -14,3 +14,9 @@
 - `supabase/migrations/0002_emp_social_messaging.sql` drafts the core schema for profiles, follow relationships, posts, reactions, bookmarks, blocks, reports, direct conversations, and messages.
 - Row-level security and a trusted direct-conversation RPC are included in the draft.
 - This SQL has not been applied to Supabase, and the current UI is not connected to it. Realtime, storage, push notifications, channels, group administration and E2EE remain unimplemented.
+
+
+## EMP Groups and Channels schema
+
+- `supabase/migrations/0003_emp_groups_channels.sql` adds groups, channels, memberships, member-only posts, hashed invites, reports and trusted membership RPCs.
+- The migration is a source draft only and has not been run or connected to the prototype UI.
