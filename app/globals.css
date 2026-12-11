@@ -196,3 +196,33 @@
 @media(max-width:620px){.premium-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-feature-grid{grid-template-columns:1fr}.premium-section-head{flex-direction:column}.premium-hero{padding:22px 15px}}
 
 .profile-status-emoji{display:inline-block;margin-inline-start:4px;font-size:.72em;vertical-align:middle;filter:drop-shadow(0 2px 5px #c59b4540)}
+
+
+/* EMP Vault: digital collectible collection and progression */
+.vault-hero{position:relative;overflow:hidden;margin:0 0 13px;padding:25px;border:1px solid color-mix(in srgb,#8b75e8 40%,var(--line));border-radius:19px;background:radial-gradient(circle at 82% 18%,#8b75e833,transparent 36%),linear-gradient(125deg,var(--surface),color-mix(in srgb,#4385ff 9%,var(--surface)));text-align:center}
+.vault-orb{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border:1px solid #9b8af088;border-radius:18px;background:linear-gradient(145deg,#b7a8ff,#5366d9);font-size:27px;box-shadow:0 8px 28px #7866df35}
+.vault-hero h1{margin:5px 0 7px;font-size:27px;letter-spacing:-.6px}
+.vault-hero p{max-width:520px;margin:0 auto 13px;color:var(--muted);font-size:12px;line-height:1.9}
+.vault-balance{display:inline-flex;padding:7px 12px;border:1px solid #9b8af055;border-radius:999px;color:#a99aff;font-size:11px;font-weight:850}
+.vault-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.vault-stats>div{display:grid;gap:5px;padding:13px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
+.vault-stats strong{font-size:20px}
+.vault-stats small{color:var(--muted);font-size:10px}
+.collectible-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.collectible-card{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:var(--surface-2)}
+.collectible-card.featured{border-color:#a99aff;box-shadow:0 0 0 1px #a99aff22}
+.collectible-art{position:relative;display:grid;place-items:center;min-height:125px;background:radial-gradient(circle at 50% 50%,#8b75e833,transparent 60%),linear-gradient(145deg,color-mix(in srgb,#8b75e8 17%,var(--surface-2)),var(--surface-2))}
+.collectible-art>span{font-size:53px;filter:drop-shadow(0 8px 13px #0003)}
+.collectible-art small{position:absolute;top:10px;right:10px;padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:9px;font-weight:800}
+.collectible-info{display:grid;gap:9px;padding:12px}
+.collectible-info>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.collectible-info strong{font-size:12px}
+.collectible-info small{color:var(--muted);font-size:9px;white-space:nowrap}
+.collectible-info p{min-height:35px;margin:0;color:var(--muted);font-size:10px;line-height:1.7}
+.collectible-progress{height:6px;overflow:hidden;border-radius:999px;background:var(--line)}
+.collectible-progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6478f2,#b39aff);transition:width .2s}
+.collectible-actions{display:grid;grid-template-columns:1fr;gap:7px}
+.collectible-actions .primary-btn,.collectible-actions .chip{justify-content:center;width:100%;font-size:10px}
+.vault-rules{display:grid;gap:8px}
+.vault-rules p{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:11px}
+@media(max-width:620px){.collectible-grid{grid-template-columns:1fr}.collectible-art{min-height:145px}.vault-stats{gap:6px}.vault-stats>div{padding:11px 5px}}
