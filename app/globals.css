@@ -226,3 +226,10 @@
 .vault-rules{display:grid;gap:8px}
 .vault-rules p{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:11px}
 @media(max-width:620px){.collectible-grid{grid-template-columns:1fr}.collectible-art{min-height:145px}.vault-stats{gap:6px}.vault-stats>div{padding:11px 5px}}
+
+.profile-collectible-showcase{display:flex;align-items:center;gap:10px;margin:12px 0;padding:11px;border:1px solid #a99aff66;border-radius:12px;background:color-mix(in srgb,#8b75e8 8%,var(--surface))}
+.profile-collectible-showcase>span{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,#8b75e8 16%,var(--surface));font-size:24px}
+.profile-collectible-showcase>div{display:grid;gap:4px;min-width:0;flex:1}
+.profile-collectible-showcase strong{font-size:11px}
+.profile-collectible-showcase small{font-size:9px;color:var(--muted)}
+.profile-collectible-showcase .chip{font-size:10px}
