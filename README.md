@@ -19,7 +19,33 @@ npm install
 npm run dev
 ```
 
-## Phase 2 — Local identity prototype\n\n- Editable display name, username, bio, and account accent color\n- Profile page with profile statistics and content tabs\n- Local profile persistence in the browser\n- Username format validation (3–24 lowercase letters, numbers, or underscores)\n- Profile navigation from the account card and side drawer\n\n> Usernames are not globally unique yet. Availability checks, account ownership, avatars, and synced profiles require the authentication/database phase. Profile data is currently stored only in this browser.\n\n## Current development notes\n\n- Feed posts and profile preferences use local browser storage for prototyping.\n- Chats, channel subscriptions, EMP AI, wallet balances, and real media uploads remain demo interfaces.\n- No Supabase project, environment variables, or Vercel deployment is configured yet.\n\n## Planned phases
+## Phase 2 — Local identity prototype
+
+- Editable display name, username, bio, and account accent color
+- Profile page with profile statistics and content tabs
+- Local profile persistence in the browser
+- Username format validation (3–24 lowercase letters, numbers, or underscores)
+- Profile navigation from the account card and side drawer
+
+> Usernames are not globally unique yet. Availability checks, account ownership, avatars, and synced profiles require the authentication/database phase. Profile data is currently stored only in this browser.
+
+## Current development notes
+
+- Feed posts and profile preferences use local browser storage for prototyping.
+- Chats, channel subscriptions, EMP AI, wallet balances, and real media uploads remain demo interfaces.
+- No Supabase project, environment variables, or Vercel deployment is configured yet.
+
+## Phase 3 — Feed interaction prototype
+
+- Create posts and persist them in browser storage
+- Like and save posts locally
+- Add local comments to feed posts
+- Copy post text for sharing
+- Search posts by author, handle, and content
+
+> Feed interactions are local prototypes and do not sync between users. Media upload, server-side reactions, moderation, and real-time updates are still pending.
+
+## Planned phases
 
 1. Foundation and responsive UI
 2. Identity, authentication, profiles, and unique usernames
