@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, Search, Bell, Plus, LockKeyhole, Home, MessageCircle, Radio, Sparkles, Heart, MessageSquare, Repeat2, Gift, Bookmark, Settings, ShieldCheck, Users, Bot, Gem, Wallet, UserRound, Compass, Hash, X, Copy, ChevronLeft, Image as ImageIcon, Smile } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Search, Bell, Plus, LockKeyhole, Home, MessageCircle, Radio, Sparkles, Heart, MessageSquare, Repeat2, Gift, Bookmark, Settings, ShieldCheck, Users, Bot, Gem, Wallet, UserRound, Compass, Hash, X, Copy, ChevronLeft, Image as ImageIcon, Smile, Sun, Moon } from "lucide-react";
 
 const stories = ["يوسف", "EMP News", "Mona", "Tech Hub", "Ahmed", "Space" ];
 const posts = [
@@ -14,6 +14,17 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState("Feed");
   const [liked, setLiked] = useState<number[]>([]);
   const [query, setQuery] = useState("");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("emp-space-theme");
+    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("emp-space-theme", theme);
+  }, [theme]);
   const nav = [
     { id: "Chats", label: "المحادثات", icon: MessageCircle },
     { id: "Feed", label: "الرئيسية", icon: Home },
@@ -28,6 +39,7 @@ export default function HomePage() {
         <button className="icon-btn mobile-only" aria-label="فتح القائمة" onClick={() => setDrawerOpen(true)}><Menu size={19}/></button>
         <div className="brand"><div className="brand-mark">E</div><div className="brand-name">EMP Space <LockKeyhole className="secure" size={13} /></div></div>
         <label className="search"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ابحث عن أشخاص، منشورات، قنوات..." /></label>
+        <button className="icon-btn theme-toggle" aria-label={theme === "dark" ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي"} title={theme === "dark" ? "الوضع النهاري" : "الوضع الليلي"} onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button>
         <div className="top-actions"><button className="icon-btn" aria-label="الإشعارات"><Bell size={18}/></button><button className="icon-btn" aria-label="القائمة" onClick={() => setDrawerOpen(true)}><Menu size={18}/></button></div>
       </header>
 
