@@ -7,3 +7,10 @@
 - Premium Max benefits and entitlement rules are documented.
 - `supabase/migrations/0001_emp_vault_market.sql` is a database migration draft containing RLS policies and trusted marketplace RPCs. It has **not** been applied to Supabase.
 - No real membership activation, collectible ownership, wallet balance, Apples issuance, listing or purchase is live until the migration is reviewed, applied, tested, and connected to authenticated server-side actions.
+
+
+## EMP Social and Messaging schema
+
+- `supabase/migrations/0002_emp_social_messaging.sql` drafts the core schema for profiles, follow relationships, posts, reactions, bookmarks, blocks, reports, direct conversations, and messages.
+- Row-level security and a trusted direct-conversation RPC are included in the draft.
+- This SQL has not been applied to Supabase, and the current UI is not connected to it. Realtime, storage, push notifications, channels, group administration and E2EE remain unimplemented.
