@@ -47,6 +47,14 @@ create table if not exists public.emp_memberships (
 create index if not exists emp_memberships_user_status_idx
   on public.emp_memberships(user_id,status,ends_at desc);
 
+create table if not exists public.emp_collectible_entitlements (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  collectible_id text not null references public.emp_collectible_catalog(id),
+  membership_id uuid not null references public.emp_memberships(id),
+  granted_at timestamptz not null default now(),
+  primary key(user_id,collectible_id)
+);
+
 create table if not exists public.emp_collectible_ownership (
   id uuid primary key default gen_random_uuid(),
   collectible_id text not null references public.emp_collectible_catalog(id),
@@ -119,6 +127,7 @@ create index if not exists emp_wallet_ledger_user_date_idx
 -- RLS: clients may read public catalog and active listings, and only their own private rows.
 alter table public.emp_collectible_catalog enable row level security;
 alter table public.emp_memberships enable row level security;
+alter table public.emp_collectible_entitlements enable row level security;
 alter table public.emp_collectible_ownership enable row level security;
 alter table public.emp_wallets enable row level security;
 alter table public.emp_market_listings enable row level security;
@@ -132,6 +141,10 @@ create policy "catalog is readable" on public.emp_collectible_catalog
 
 drop policy if exists "read own memberships" on public.emp_memberships;
 create policy "read own memberships" on public.emp_memberships
+  for select to authenticated using (user_id=auth.uid());
+
+drop policy if exists "read own collectible entitlements" on public.emp_collectible_entitlements;
+create policy "read own collectible entitlements" on public.emp_collectible_entitlements
   for select to authenticated using (user_id=auth.uid());
 
 drop policy if exists "read own collectibles" on public.emp_collectible_ownership;
@@ -167,22 +180,35 @@ set search_path = public, auth
 as $$
 declare
   v_user uuid := auth.uid();
+  v_membership uuid;
   v_count integer := 0;
 begin
   if v_user is null then raise exception 'authentication_required'; end if;
-  if not exists (
-    select 1 from public.emp_memberships m
-    where m.user_id=v_user and m.tier='premium_max' and m.status='active'
-      and (m.ends_at is null or m.ends_at > now())
-      and (m.starts_at is null or m.starts_at <= now())
-  ) then raise exception 'active_premium_max_required'; end if;
+  select m.id into v_membership
+  from public.emp_memberships m
+  where m.user_id=v_user and m.tier='premium_max' and m.status='active'
+    and (m.ends_at is null or m.ends_at > now())
+    and (m.starts_at is null or m.starts_at <= now())
+  order by m.created_at desc
+  limit 1;
+  if v_membership is null then raise exception 'active_premium_max_required'; end if;
 
+  -- One entitlement per account and catalog item: selling a collectible never lets
+  -- the original holder mint a second copy by calling this function again.
+  with newly_granted as (
+    insert into public.emp_collectible_entitlements(user_id,collectible_id,membership_id)
+    select v_user,c.id,v_membership
+    from public.emp_collectible_catalog c
+    where c.is_active
+    on conflict(user_id,collectible_id) do nothing
+    returning collectible_id
+  )
   insert into public.emp_collectible_ownership(collectible_id,current_owner_id,minted_to_user_id,acquired_via)
-  select c.id,v_user,v_user,'premium_max'
-  from public.emp_collectible_catalog c
-  where c.is_active
+  select collectible_id,v_user,v_user,'premium_max'
+  from newly_granted
   on conflict do nothing;
   get diagnostics v_count = row_count;
+
   insert into public.emp_wallets(user_id,balance_apples)
   values(v_user,0) on conflict(user_id) do nothing;
   return v_count;
