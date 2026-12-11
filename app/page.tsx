@@ -70,7 +70,9 @@ export default function HomePage() {
     { id: "Groups", label: "المجموعات", icon: Users },
     { id: "Feed", label: "الرئيسية", icon: Home },
     { id: "Explore", label: "استكشف", icon: Compass },
-    { id: "Premium", label: "EMP Premium", icon: Gem },\n    { id: "Vault", label: "المقتنيات", icon: Gift },
+    { id: "Premium", label: "Premium Max", icon: Gem },
+    { id: "Vault", label: "المقتنيات", icon: Gift },
+    { id: "Market", label: "سوق EMP", icon: Wallet },
     { id: "Channels", label: "القنوات", icon: Radio },
     { id: "EMP AI", label: "EMP AI", icon: Sparkles },
   ];
