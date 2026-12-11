@@ -49,6 +49,7 @@ export default function HomePage() {
   const [channelDescriptionDraft,setChannelDescriptionDraft]=useState("");
   const [channelPostDraft,setChannelPostDraft]=useState("");
   const [activeChannel,setActiveChannel]=useState("c1");
+  const [communitiesReady,setCommunitiesReady]=useState(false);
   const sendChatMessage = () => { const value=chatDraft.trim(); if(!value) return; const current=chatMessages[activeChat]||[]; if(editingChatIndex!==null){setChatMessages(old=>({...old,[activeChat]:(old[activeChat]||[]).map((m,i)=>i===editingChatIndex?{...m,text:value,edited:true}:m)}));setEditingChatIndex(null);}else{setChatMessages(old=>({...old,[activeChat]:[...current,{text:value,mine:true,time:new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}),...(chatReplyTo!==null?{replyTo:current[chatReplyTo]?.text}: {})}]}));} setChatDraft(""); setChatReplyTo(null); };
 
 
@@ -74,9 +75,9 @@ export default function HomePage() {
   useEffect(() => { if (interactionsReady) window.localStorage.setItem("emp-space-interactions", JSON.stringify({ liked, savedPosts, comments })); }, [liked, savedPosts, comments, interactionsReady]);
   useEffect(() => { try { const stored=window.localStorage.getItem("emp-space-chat-messages"); if(stored){const parsed=JSON.parse(stored);if(parsed&&typeof parsed==="object")setChatMessages(parsed);} } catch { window.localStorage.removeItem("emp-space-chat-messages"); } setChatsReady(true); }, []);
   useEffect(() => { if(chatsReady) window.localStorage.setItem("emp-space-chat-messages",JSON.stringify(chatMessages)); },[chatMessages,chatsReady]);
-  useEffect(()=>{try{const g=window.localStorage.getItem("emp-space-groups");if(g){const v=JSON.parse(g);if(Array.isArray(v))setGroups(v);}const c=window.localStorage.getItem("emp-space-channels");if(c){const v=JSON.parse(c);if(Array.isArray(v))setChannels(v);}}catch{window.localStorage.removeItem("emp-space-groups");window.localStorage.removeItem("emp-space-channels");}},[]);
-  useEffect(()=>{window.localStorage.setItem("emp-space-groups",JSON.stringify(groups));},[groups]);
-  useEffect(()=>{window.localStorage.setItem("emp-space-channels",JSON.stringify(channels));},[channels]);
+  useEffect(()=>{try{const g=window.localStorage.getItem("emp-space-groups");if(g){const v=JSON.parse(g);if(Array.isArray(v))setGroups(v);}const c=window.localStorage.getItem("emp-space-channels");if(c){const v=JSON.parse(c);if(Array.isArray(v))setChannels(v);}}catch{window.localStorage.removeItem("emp-space-groups");window.localStorage.removeItem("emp-space-channels");}setCommunitiesReady(true);},[]);
+  useEffect(()=>{if(communitiesReady)window.localStorage.setItem("emp-space-groups",JSON.stringify(groups));},[groups,communitiesReady]);
+  useEffect(()=>{if(communitiesReady)window.localStorage.setItem("emp-space-channels",JSON.stringify(channels));},[channels,communitiesReady]);
   const createGroup=()=>{const name=groupNameDraft.trim();if(!name){setNotice("اكتب اسم المجموعة أولًا");return;}setGroups(old=>[{id:"g"+Date.now(),name,description:groupDescriptionDraft.trim()||"مجموعة جديدة في EMP Space",members:1,role:"مالك"},...old]);setGroupNameDraft("");setGroupDescriptionDraft("");setNotice("تم إنشاء المجموعة محليًا");};
   const createChannel=()=>{const name=channelNameDraft.trim();if(!name){setNotice("اكتب اسم القناة أولًا");return;}const id="c"+Date.now();setChannels(old=>[{id,name,description:channelDescriptionDraft.trim()||"قناة جديدة",followers:1,following:true,posts:[]},...old]);setActiveChannel(id);setChannelNameDraft("");setChannelDescriptionDraft("");setNotice("تم إنشاء القناة محليًا");};
   const publishChannelPost=()=>{const value=channelPostDraft.trim();if(!value)return;setChannels(old=>old.map(ch=>ch.id===activeChannel?{...ch,posts:[value,...ch.posts]}:ch));setChannelPostDraft("");setNotice("تم حفظ منشور القناة محليًا");};
