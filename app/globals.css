@@ -70,3 +70,25 @@
 .comment-item strong{white-space:nowrap;color:var(--blue)}
 .post-action{cursor:pointer}
 .post-action:focus-visible,.chip:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* Local messaging prototype */
+.chat-layout{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.5fr);gap:12px;margin:16px 0}
+.chat-list,.chat-window{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.chat-list-head,.chat-window-head{display:flex;align-items:center;gap:10px;padding:13px;border-bottom:1px solid var(--line)}
+.chat-list-head{justify-content:space-between}
+.chat-list-item{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:right;cursor:pointer}
+.chat-list-item.selected{background:var(--surface-2)}
+.chat-list-copy{display:grid;gap:4px;min-width:0;flex:1}
+.chat-list-copy strong,.chat-list-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-list-copy small,.chat-time,.chat-window-head small{font-size:10px;color:var(--muted)}
+.chat-window{display:flex;flex-direction:column;min-height:430px}
+.chat-window-head>div{display:grid;gap:3px;flex:1}
+.chat-messages{display:flex;flex:1;flex-direction:column;gap:10px;padding:16px;min-height:280px;max-height:460px;overflow:auto;background:var(--surface-2)}
+.message-bubble{align-self:flex-start;max-width:82%;padding:10px 13px;border:1px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--surface);overflow-wrap:anywhere}
+.message-bubble.mine{align-self:flex-end;background:color-mix(in srgb,var(--blue) 14%,var(--surface));border-color:color-mix(in srgb,var(--blue) 35%,var(--line));border-radius:14px 14px 4px 14px}
+.message-bubble p{margin:0;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.message-bubble small{display:block;margin-top:5px;color:var(--muted);font-size:9px}
+.chat-compose{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--surface-2);color:var(--text);font:inherit}
+.send-chat{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:12px;background:var(--blue);color:white;cursor:pointer}
+@media(max-width:700px){.chat-layout{grid-template-columns:1fr}.chat-list{max-height:230px;overflow:auto}.chat-window{min-height:380px}}
