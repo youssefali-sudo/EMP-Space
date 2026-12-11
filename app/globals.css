@@ -233,3 +233,13 @@
 .profile-collectible-showcase strong{font-size:11px}
 .profile-collectible-showcase small{font-size:9px;color:var(--muted)}
 .profile-collectible-showcase .chip{font-size:10px}
+
+
+/* EMP Vault and Apples market */
+.collectible-access{display:inline-flex;width:max-content;max-width:100%;padding:6px 9px;border:1px solid #b58b4266;border-radius:999px;color:#c69d51;font-size:9px;font-weight:850}
+.market-empty{display:grid;justify-items:center;gap:10px;padding:34px 18px;border:1px dashed var(--line);border-radius:15px;background:var(--surface-2);text-align:center}
+.market-empty>div{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:color-mix(in srgb,#b58b42 15%,var(--surface));font-size:29px}
+.market-empty strong{font-size:14px}
+.market-empty p{max-width:450px;margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.market-hero .vault-orb{background:linear-gradient(145deg,#ffe08a,#b7791f);border-color:#ffe08a88}
+@media(max-width:620px){.market-empty{padding:27px 13px}}
