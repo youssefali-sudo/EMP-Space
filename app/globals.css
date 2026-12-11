@@ -243,3 +243,16 @@
 .market-empty p{max-width:450px;margin:0;color:var(--muted);font-size:11px;line-height:1.9}
 .market-hero .vault-orb{background:linear-gradient(145deg,#ffe08a,#b7791f);border-color:#ffe08a88}
 @media(max-width:620px){.market-empty{padding:27px 13px}}
+
+
+/* Premium Max membership benefits */
+.max-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.max-benefit-card{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+.max-benefit-card>span{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border:1px solid #a78bfa44;border-radius:12px;background:color-mix(in srgb,#8b75e8 13%,var(--surface));font-size:20px}
+.max-benefit-card>div{display:grid;gap:5px;min-width:0}
+.max-benefit-card strong{font-size:12px}
+.max-benefit-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.max-membership-note{margin-top:13px;padding:14px;border:1px solid #b58b4266;border-radius:13px;background:color-mix(in srgb,#b58b42 7%,var(--surface))}
+.max-membership-note strong{font-size:12px}
+.max-membership-note p{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.9}
+@media(max-width:620px){.max-benefit-grid{grid-template-columns:1fr}.max-benefit-card{padding:12px}}
