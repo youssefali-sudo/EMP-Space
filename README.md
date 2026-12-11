@@ -20,3 +20,10 @@
 
 - `supabase/migrations/0003_emp_groups_channels.sql` adds groups, channels, memberships, member-only posts, hashed invites, reports and trusted membership RPCs.
 - The migration is a source draft only and has not been run or connected to the prototype UI.
+
+
+## EMP Media and Attachments schema
+
+- `supabase/migrations/0004_emp_media_storage.sql` drafts private media metadata and attachment links for posts, messages, and group/channel posts.
+- The intended bucket is private (`emp-media`). Bucket provisioning, MIME/size settings, signed upload/download endpoints, scanning/transcoding, and client upload UI are separate tasks.
+- The migration has **not** been applied or tested against Supabase. No real media upload or sharing is live.
