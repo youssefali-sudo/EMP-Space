@@ -44,7 +44,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - run: npm install
       - run: npx tauri icon public/emp-icon.svg
@@ -63,7 +62,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - run: npm install
       - run: npx tauri icon public/emp-icon.svg
