@@ -89,7 +89,7 @@ export default function HomePage() {
   useEffect(() => { if (postsReady) window.localStorage.setItem("emp-space-posts", JSON.stringify(posts)); }, [posts, postsReady]);
   useEffect(() => { const saved = window.localStorage.getItem("emp-space-profile"); if (saved) { try { const parsed = JSON.parse(saved); setProfile(parsed); setProfileDraft(parsed); } catch { window.localStorage.removeItem("emp-space-profile"); } } }, []);
   const saveProfile = () => { const name = profileDraft.name.trim(); const username = profileDraft.username.trim().replace(/^@/, "").toLowerCase(); if (!name || !/^[a-z0-9_]{3,24}$/.test(username)) { setNotice("اسم المستخدم لازم يكون 3–24 حرفًا إنجليزيًا أو رقمًا أو _"); return; } const next = { ...profileDraft, name, username }; setProfile(next); setProfileDraft(next); window.localStorage.setItem("emp-space-profile", JSON.stringify(next)); setProfileEditorOpen(false); setNotice("تم حفظ بيانات البروفايل على هذا الجهاز"); };
-  const trendingTopics = posts.flatMap(post => post.text.match(/#[\\p{L}\\p{N}_]+/gu) || []).reduce((all, tag) => { all[tag] = (all[tag] || 0) + 1; return all; }, {} as Record<string, number>);
+  const trendingTopics = posts.flatMap(post => post.text.match(/#[\p{L}\p{N}_]+/gu) || []).reduce((all, tag) => { all[tag] = (all[tag] || 0) + 1; return all; }, {} as Record<string, number>);
   const popularTopics = Object.entries(trendingTopics).sort((a,b)=>b[1]-a[1]).slice(0,12);
   const openTopic = (tag:string) => { setQuery(tag); setActiveTab("Feed"); setFeedMode("latest"); };
 
