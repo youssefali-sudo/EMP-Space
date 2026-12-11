@@ -16,6 +16,7 @@ export default function HomePage() {
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [posts, setPosts] = useState(seedPosts);
+  const [postsReady, setPostsReady] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState("");
@@ -36,8 +37,8 @@ export default function HomePage() {
     { id: "EMP AI", label: "EMP AI", icon: Sparkles },
   ];
   const toggleLike = (index: number) => setLiked((old) => old.includes(index) ? old.filter((x) => x !== index) : [...old, index]);
-  useEffect(() => { const saved = window.localStorage.getItem("emp-space-posts"); if (saved) { try { setPosts(JSON.parse(saved)); } catch { window.localStorage.removeItem("emp-space-posts"); } } }, []);
-  useEffect(() => { window.localStorage.setItem("emp-space-posts", JSON.stringify(posts)); }, [posts]);
+  useEffect(() => { const saved = window.localStorage.getItem("emp-space-posts"); if (saved) { try { setPosts(JSON.parse(saved)); } catch { window.localStorage.removeItem("emp-space-posts"); } } setPostsReady(true); }, []);
+  useEffect(() => { if (postsReady) window.localStorage.setItem("emp-space-posts", JSON.stringify(posts)); }, [posts, postsReady]);
   const publishPost = () => { const value = draft.trim(); if (!value) return; setPosts((old) => [{ name: "Youssef Ali", handle: "@youssef", time: "الآن", badge: false, text: value, likes: 0, comments: 0, shares: 0, avatar: "Y" }, ...old]); setDraft(""); setComposerOpen(false); setNotice("تم حفظ المنشور على هذا الجهاز"); window.setTimeout(() => setNotice(""), 2500); };
 
   return (
