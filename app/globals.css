@@ -143,3 +143,15 @@
 .follow-person small{font-size:9px;color:var(--muted)}
 .follow-person .chip{font-size:10px;padding:6px 8px}
 @media(max-width:620px){.follow-suggestions{align-items:stretch}.follow-suggestions>div:first-child{min-width:105px}.follow-person{min-width:155px}}
+
+
+/* Explore and topic discovery */
+.explore-search{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--muted)}
+.explore-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:12px}
+.explore-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.topic-card{display:grid;gap:7px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);text-align:right;cursor:pointer;transition:transform .18s,border-color .18s}
+.topic-card:hover{transform:translateY(-2px);border-color:var(--blue)}
+.topic-card strong{color:var(--blue);font-size:14px}
+.topic-card small{color:var(--muted);font-size:10px}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr}}
