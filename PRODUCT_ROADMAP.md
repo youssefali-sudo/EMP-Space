@@ -184,3 +184,42 @@ The product is being prepared as one shared application experience with platform
 - Added a local fragment balance and upgrade costs that increase with each level; progression and collection state persist in this browser.
 - Added a clear non-financial prototype notice: collectibles and fragments have no cash value, cannot be sold or transferred, and are not blockchain assets.
 - Not implemented: minting, ownership verification, marketplace, transfers, paid packs, token conversion, or cross-device sync. Those require backend ownership records, security review, and legal/product review before any real-value feature is considered.
+
+
+## EMP Premium Max, Vault, and Apples Market
+
+This is the intended product model, not a browser-side simulation.
+
+### Membership
+- Product tier: `premium_max`.
+- The server-side membership entitlement determines whether an account has Premium Max.
+- Premium Max includes access to the complete official EMP collectible catalog.
+- Never grant the entitlement from client-side state or local storage.
+
+### Collectibles
+- Maintain an official catalog with stable collectible IDs, series, rarity, artwork, descriptions, and release status.
+- Premium Max ownership is represented by server-side ownership records for every included collectible.
+- The Vault reads ownership and collectible metadata from the database.
+- A collectible can be listed only when the seller has an active ownership record and the item is not already listed or otherwise locked.
+
+### Apples wallet and market
+- Apples is the in-platform unit used for collectible marketplace purchases and sales.
+- Wallet balances are stored server-side as integer units; no client-side balance is authoritative.
+- Each listing records collectible ownership, seller, asking price in Apples, status, and timestamps.
+- A purchase must execute as one database transaction: lock the listing and relevant wallet rows, verify listing availability and buyer balance, debit the buyer, credit the seller, transfer ownership, close the listing, and append immutable ledger entries.
+- Add idempotency keys, database constraints, and server-side authorization to prevent duplicate purchases, overselling, negative balances, and forged ownership.
+- The client must never directly update wallet balances, ownership, or marketplace status.
+
+### Planned Supabase tables
+- `emp_memberships`: user, tier, status, start/end timestamps, entitlement source.
+- `emp_collectible_catalog`: stable item key, title, series, rarity, artwork path, metadata, release state.
+- `emp_collectible_ownership`: user, collectible, acquisition source, acquired timestamp, optional unique ownership instance.
+- `emp_wallets`: user and Apples balance.
+- `emp_wallet_ledger`: append-only credit/debit records, reference type/id, idempotency key, created timestamp.
+- `emp_market_listings`: collectible ownership, seller, asking Apples, listing status, timestamps.
+- `emp_market_transactions`: listing, buyer, seller, price, status, unique idempotency key, completion timestamp.
+
+### Current implementation boundary
+- The web app now defines the Premium Max, Vault, and Market product surfaces and the official collectible catalog.
+- No membership entitlement, wallet balance, ownership, listing, or purchase is fabricated in the browser.
+- Marketplace writes remain unavailable until the Supabase schema, RLS policies, and trusted transaction RPC/server action are implemented and tested.
