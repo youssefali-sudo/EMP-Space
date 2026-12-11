@@ -17,6 +17,7 @@ export default function HomePage() {
   const [commentingPost, setCommentingPost] = useState<string | null>(null);
   const [commentDraft, setCommentDraft] = useState("");
   const [comments, setComments] = useState<Record<string, string[]>>({});
+  const [interactionsReady, setInteractionsReady] = useState(false);
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [posts, setPosts] = useState(seedPosts);
@@ -45,6 +46,8 @@ export default function HomePage() {
   ];
   const toggleLike = (postKey: string) => setLiked((old) => old.includes(postKey) ? old.filter((x) => x !== postKey) : [...old, postKey]);
   const addComment = (postKey: string) => { const value = commentDraft.trim(); if (!value) return; setComments((old) => ({ ...old, [postKey]: [...(old[postKey] || []), value] })); setCommentDraft(""); };
+  useEffect(() => { try { const saved = window.localStorage.getItem("emp-space-interactions"); if (saved) { const data = JSON.parse(saved); setLiked(Array.isArray(data.liked) ? data.liked : []); setSavedPosts(Array.isArray(data.savedPosts) ? data.savedPosts : []); setComments(data.comments && typeof data.comments === "object" ? data.comments : {}); } } catch { window.localStorage.removeItem("emp-space-interactions"); } setInteractionsReady(true); }, []);
+  useEffect(() => { if (interactionsReady) window.localStorage.setItem("emp-space-interactions", JSON.stringify({ liked, savedPosts, comments })); }, [liked, savedPosts, comments, interactionsReady]);
   useEffect(() => { const saved = window.localStorage.getItem("emp-space-posts"); if (saved) { try { setPosts(JSON.parse(saved)); } catch { window.localStorage.removeItem("emp-space-posts"); } } setPostsReady(true); }, []);
   useEffect(() => { if (postsReady) window.localStorage.setItem("emp-space-posts", JSON.stringify(posts)); }, [posts, postsReady]);
   useEffect(() => { const saved = window.localStorage.getItem("emp-space-profile"); if (saved) { try { const parsed = JSON.parse(saved); setProfile(parsed); setProfileDraft(parsed); } catch { window.localStorage.removeItem("emp-space-profile"); } } }, []);
