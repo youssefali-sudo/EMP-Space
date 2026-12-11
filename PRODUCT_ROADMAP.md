@@ -147,11 +147,11 @@ EMP Space is an original communications and social platform combining the broad 
 - Follow state and repost state are saved in browser storage.
 - These controls are prototypes; follow graphs, feed ranking, repost reach, and quote publishing need server-side accounts and database integration.
 
-## EMP Premium prototype progress
+## EMP Premium Max product progress
 
 - Added an EMP Premium hub with original EMP-branded profile color gradients and selectable emoji status, persisted in local browser profile settings.
 - Added a Premium feature roadmap covering account badge, exclusive reactions/stickers, voice transcription, translation, larger uploads, animated profile options, and advanced controls.
-- Only profile appearance and emoji status are interactive local prototypes. Subscription billing, entitlement checks, upload quotas, transcription, translation, and premium content delivery are not active and must be implemented server-side before launch.
+- Premium Max is the planned top membership tier. Membership entitlement and feature access must be verified server-side; browser state must never grant paid access.
 
 ## Multi-platform delivery targets
 
@@ -176,14 +176,6 @@ The product is being prepared as one shared application experience with platform
 - PWA manifest and original SVG app icon have been added.
 - This makes the web app install metadata available; it does **not** mean native APK/EXE/DMG files have been built.
 - Capacitor and Tauri wrappers, native permissions, signing, store distribution, and automatic native-app updates remain future tasks.
-
-
-## EMP Vault collectibles prototype
-
-- Added a dedicated EMP Vault screen with a starter collection of original digital collectibles, rarity labels, level progression, and a featured-item selector.
-- Added a local fragment balance and upgrade costs that increase with each level; progression and collection state persist in this browser.
-- Added a clear non-financial prototype notice: collectibles and fragments have no cash value, cannot be sold or transferred, and are not blockchain assets.
-- Not implemented: minting, ownership verification, marketplace, transfers, paid packs, token conversion, or cross-device sync. Those require backend ownership records, security review, and legal/product review before any real-value feature is considered.
 
 
 ## EMP Premium Max, Vault, and Apples Market
