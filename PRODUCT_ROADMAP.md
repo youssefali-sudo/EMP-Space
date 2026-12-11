@@ -137,6 +137,10 @@ EMP Space is an original communications and social platform combining the broad 
 
 ## Social network prototype progress
 
+- Added an Explore page with local hashtag discovery, topic cards, community search, and suggested accounts. Selecting a topic opens the latest feed with that search term.
+- Trending topics are calculated from locally saved post text only; this is not a global trend service until backend indexing is connected.
+
+
 - Feed modes: For You, Following, and Latest.
 - Local follow/unfollow controls for suggested accounts.
 - Local repost tracking and quote-post composer shortcut.
