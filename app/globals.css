@@ -274,3 +274,42 @@
 .collectible-metadata strong{font-size:11px;overflow-wrap:anywhere}
 .collectible-modal>.primary-btn{width:100%;justify-content:center;margin-top:12px}
 @media(max-width:420px){.collectible-metadata{grid-template-columns:1fr}.collectible-modal{padding:15px}}
+
+/* EMP Space messenger — Telegram-inspired layout */
+.telegram-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:2px 4px}
+.telegram-topline h1{margin:3px 0 0;font-size:23px;font-weight:800}
+.telegram-kicker{font-size:9px;letter-spacing:1.8px;color:#3390ec;font-weight:900}
+.telegram-compose{display:flex;align-items:center;gap:7px;border:0;border-radius:10px;padding:10px 14px;background:#3390ec;color:white;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.telegram-layout{direction:rtl;grid-template-columns:minmax(275px,340px) minmax(0,1fr);gap:0!important;min-height:calc(100vh - 205px);border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--surface);box-shadow:0 8px 30px #0000000b}
+.telegram-layout .chat-list,.telegram-layout .chat-window{border:0;border-radius:0;min-height:0}
+.telegram-layout .chat-list{border-left:1px solid var(--line);background:var(--surface)}
+.telegram-layout .chat-list-head{min-height:58px;padding:14px 16px}
+.telegram-layout .chat-list-head strong{font-size:15px}
+.telegram-icon-action{border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+.telegram-layout .chat-search{margin:8px 12px 12px;border:0;border-radius:9px;background:var(--surface-2)}
+.telegram-layout .chat-list-item{padding:13px 14px;min-height:72px;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);transition:background .15s}
+.telegram-layout .chat-list-item:hover,.telegram-layout .chat-list-item.selected{background:color-mix(in srgb,#3390ec 11%,var(--surface))}
+.telegram-layout .chat-list-item .avatar,.telegram-chat-head .avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;font-size:17px}
+.telegram-layout .chat-list-copy strong{font-size:13px}
+.telegram-layout .chat-list-copy small{font-size:11px;line-height:1.6}
+.telegram-layout .chat-time{align-self:flex-start;padding-top:5px}
+.telegram-layout .chat-window{position:relative;background:var(--surface-2)}
+.telegram-chat-head{min-height:68px;padding:9px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.telegram-chat-head>div{gap:5px}
+.telegram-chat-head strong{font-size:14px}
+.telegram-chat-head small{display:flex;align-items:center;gap:5px}
+.telegram-online-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#36b56b}
+.telegram-wallpaper{position:relative;max-height:none;min-height:380px;padding:24px clamp(16px,5vw,70px);background-color:color-mix(in srgb,#dce9e1 14%,var(--surface-2));background-image:radial-gradient(#3390ec0d 1px,transparent 1px);background-size:20px 20px}
+.telegram-date-pill{align-self:center;margin:0 0 14px;padding:5px 12px;border-radius:20px;background:#78909c;color:white;font-size:10px}
+.telegram-layout .message-bubble{max-width:min(76%,520px);padding:8px 12px;border:0;border-radius:12px;background:var(--surface);box-shadow:0 1px 1px #00000012}
+.telegram-layout .message-bubble.mine{background:color-mix(in srgb,#d9fdd3 85%,var(--surface));color:#183329;border-radius:12px}
+.telegram-layout .message-bubble p{font-size:13px;line-height:1.65}
+.telegram-layout .message-bubble small{font-size:9px;color:#78909c;text-align:left}
+.telegram-layout .message-tools{opacity:0;transition:opacity .15s}
+.telegram-layout .message-bubble:hover .message-tools{opacity:1}
+.main-grid:has(.telegram-layout){grid-template-columns:minmax(0,1fr);max-width:1420px}
+.main-grid:has(.telegram-layout)>.sidebar{display:none}
+.main-grid:has(.telegram-layout)>main{width:100%;max-width:none}
+.x-platform-link{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px auto 0;padding:10px 20px;width:min(260px,90%);border:1px solid var(--line);border-radius:999px;background:#111;color:#fff;font:inherit;font-weight:800;font-size:12px;text-decoration:none;cursor:pointer}
+.x-platform-link span{font-size:18px}
+@media(max-width:760px){.telegram-topline{margin-bottom:8px}.telegram-topline h1{font-size:19px}.telegram-layout{grid-template-columns:1fr;min-height:calc(100dvh - 220px);border-radius:0;border-left:0;border-right:0}.telegram-layout .chat-list{max-height:none;overflow:auto;border-left:0}.telegram-layout .chat-window{min-height:calc(100dvh - 220px)}.telegram-layout .chat-list-item{min-height:68px}.telegram-chat-head{min-height:62px}.telegram-wallpaper{min-height:300px;max-height:none;padding:18px 12px}.telegram-layout .message-bubble{max-width:88%}}
