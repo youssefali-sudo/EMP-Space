@@ -147,6 +147,12 @@ EMP Space is an original communications and social platform combining the broad 
 - Follow state and repost state are saved in browser storage.
 - These controls are prototypes; follow graphs, feed ranking, repost reach, and quote publishing need server-side accounts and database integration.
 
+## EMP Premium prototype progress
+
+- Added an EMP Premium hub with original EMP-branded profile color gradients and selectable emoji status, persisted in local browser profile settings.
+- Added a Premium feature roadmap covering account badge, exclusive reactions/stickers, voice transcription, translation, larger uploads, animated profile options, and advanced controls.
+- Only profile appearance and emoji status are interactive local prototypes. Subscription billing, entitlement checks, upload quotas, transcription, translation, and premium content delivery are not active and must be implemented server-side before launch.
+
 ## Multi-platform delivery targets
 
 The product is being prepared as one shared application experience with platform-specific packaging:
