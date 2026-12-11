@@ -1,0 +1,129 @@
+# EMP Space — Product Feature Blueprint
+
+EMP Space is an original communications and social platform combining the broad capability areas people expect from Telegram-style messengers and X-style public social networks. This is a product scope document, not a claim that every feature is already implemented. Features are delivered in stages and must be tested before release.
+
+## Product principles
+
+- Original EMP identity, interface, terminology, and interaction design; do not copy another product's branding or proprietary assets.
+- Arabic RTL and English LTR, responsive web and installable app experience.
+- Privacy and safety by design: clear reporting, blocking, moderation, account controls, and secure defaults.
+- Honest feature states: prototype, server-backed, verified, or unavailable.
+- No fake encryption, fake verification, fake balances, fake delivery receipts, or fake online status.
+
+## A. Messaging and communities (Telegram-style capability scope)
+
+### Accounts and identity
+- Sign-up/sign-in, email or phone verification, recovery, sessions, active-device list, logout other sessions.
+- Unique usernames, display names, profile photos, bio, profile links, accent themes, public/private profiles.
+- Contacts, contact discovery with explicit permission, QR/profile links, invite links.
+- Privacy controls for last seen, online status, profile photo, calls, groups, forwarding, and who can add the user.
+
+### One-to-one chats
+- Text, replies, forwards, edits, deletes, reactions, pins, saved messages, drafts, scheduled messages.
+- Read/delivery states only when supported by server state and user privacy preferences.
+- Typing/presence indicators with privacy controls.
+- Attachments: images, video, documents, audio, voice notes, location sharing, contacts, stickers, GIFs.
+- Upload progress, retry, compression, previews, captions, file-size/type validation.
+- Search within chat, date navigation, media/file/link shared tabs, chat folders, archive, mute, pin, unread markers.
+- Multi-device sync and message history with clear retention rules.
+
+### Groups and supergroups
+- Create groups, invite links, join requests, member roles and granular permissions.
+- Owners/admins/moderators, restricted members, slow mode, approval mode, anti-spam controls.
+- Topics/threads, replies, mentions, pinned messages, polls, quizzes, shared files.
+- Member list, admin log, moderation actions, report/ban/mute controls.
+- Group voice/video rooms only after secure media infrastructure is designed and reviewed.
+
+### Channels and broadcasting
+- Public/private channels, usernames, invite links, join requests, subscriber counts.
+- Admin roles, scheduled posts, drafts, pinned posts, comments/discussion group.
+- Reactions, polls, media albums, view analytics, forward attribution settings.
+- Channel discovery, categories, recommendations, notifications and mute controls.
+
+### Bots and automation
+- Bot profiles, commands, menus, permissions, deep links, inline interactions.
+- Bot creation/management through an EMP Bot Studio (our original BotFather-like workflow).
+- Webhook/API tokens stored securely, rate limits, abuse controls, scopes and revocation.
+- Bot directory and verified publisher process.
+
+### Calls and live communication
+- Voice/video calls, group calls, screen sharing, noise controls, call history and permissions.
+- Requires a dedicated WebRTC/SFU infrastructure, TURN relay planning, abuse reporting, and device testing; not simulated in the UI.
+
+### Personal productivity and premium
+- Saved Messages / personal cloud space, chat folders, tags, reminders, drafts, scheduled send.
+- Premium subscriptions, larger limits, profile customization, exclusive reactions/stickers and advanced tools.
+- Stars-like creator support and digital gifts only after a compliant, auditable wallet and payment design.
+- Clear receipts, refund/support flow, transaction history, fraud prevention and age-appropriate restrictions.
+
+## B. Public social network (X-style capability scope)
+
+### Feed and publishing
+- For You / Following / Latest feeds with transparent ranking controls.
+- Short posts, long-form posts, threads, drafts, edit window/version history, scheduled publishing.
+- Text formatting, links, hashtags, mentions, polls, images, video, GIFs and accessible alt text.
+- Media galleries, video captions, playback controls and upload retry.
+- Quote posts, reposts, bookmarks, likes and reaction sets.
+- Content warnings and audience selection; public, followers, private/community scopes.
+- Read-more expansion for long posts and permalink/share cards.
+
+### Social graph and discovery
+- Follow/unfollow, followers/following lists, follow requests for protected accounts.
+- Lists, custom feeds, topic follows, trends, search, people discovery, suggested accounts.
+- Hashtag/topic pages, advanced search filters and saved searches.
+- Profile tabs for posts, replies, media, likes (privacy-controlled), highlights and pinned post.
+
+### Conversation and creator tools
+- Replies, nested threads, mentions, quote-post discussions, reply controls.
+- Mute, block, restrict, hide replies, keyword filters, report and appeal.
+- Creator analytics: impressions, engagement, audience growth and post performance.
+- Verified identity process with clear criteria; no decorative fake verification.
+- Community spaces with moderators, rules, membership and reporting.
+
+### Trust, safety and integrity
+- Spam/bot detection, rate limits, link safety, impersonation reporting.
+- User controls for sensitive media, unwanted interactions, mentions and notifications.
+- Moderation queues, evidence preservation, appeals and transparent enforcement logs.
+- Accessibility: keyboard navigation, screen-reader labels, contrast, captions and reduced motion.
+
+## C. Original EMP features
+- EMP AI: explain/summarize public posts, translate, draft, search personal content with explicit consent.
+- EMP Space identity shared across EMP products, with scoped permissions and account controls.
+- Apples / Tokens / Gifts as a transparent, auditable reward layer (not enabled until ledger and compliance review).
+- EMP Vault for user-owned collectibles and saved content, with export and deletion controls.
+- EMP Bot Studio for building and managing bots.
+- EMP Spaces: topic communities that combine channel broadcasts, group discussions, events and resources.
+- Custom profile accents, creator pages, channel themes and accessibility-first personalization.
+
+## D. Platform foundations (required before production)
+- Authentication, globally unique usernames, account recovery and secure sessions.
+- Database schema, migrations, row-level security, server-side authorization and audit logs.
+- Realtime delivery, offline queue, idempotency, retry, push notifications and multi-device sync.
+- Object storage, signed uploads/downloads, media processing, CDN, quotas and abuse scanning.
+- Search indexing, feed ranking, analytics privacy and observability.
+- End-to-end encryption design for eligible private chats, including key lifecycle, device linking, safety numbers, forward secrecy and recovery trade-offs. Never label chats E2EE until independently reviewed and verified.
+- Backups, export/delete workflows, retention controls, incident response and disaster recovery.
+- Security testing, accessibility testing, performance testing, load testing and release checklist.
+
+## E. Delivery sequence
+
+| Stage | Scope | Exit condition |
+|---|---|---|
+| 1 | Responsive foundation, themes, navigation | Core pages work across mobile and desktop |
+| 2 | Profiles and identity prototype | Profile editing and validation verified |
+| 3 | Feed interactions | Posts, likes, comments, bookmarks persist locally and tests pass |
+| 4 | Messaging UI and data model | Chat list, conversation UI, drafts, reply/forward states and schema reviewed |
+| 5 | Groups and channels | Membership, roles, permissions and channel publishing designed |
+| 6 | Social graph and discovery | Follow graph, search, lists, trends and feed controls implemented |
+| 7 | Media pipeline | Secure upload, processing, previews and limits verified |
+| 8 | Realtime and notifications | Delivery, presence, sync, offline and push tested |
+| 9 | Bots, calls and live features | Bot permissions and WebRTC infrastructure reviewed |
+| 10 | EMP AI, Premium, wallet and Vault | Consent, billing, ledger and abuse controls reviewed |
+| 11 | Security, accessibility and release | Independent security review, tests and deployment readiness complete |
+
+## Current implementation status
+
+- Implemented prototypes: responsive shell, theme switch, local profile editor, local feed composer, local likes, comments, bookmarks and post-text copy.
+- Not yet implemented as real services: account authentication, globally unique usernames, server sync, real chats, groups, channel publishing, media uploads, calls, bots, notifications, E2EE, Premium billing, wallet ledger, AI backend and moderation services.
+- Current local prototype data lives in the browser and does not sync between users or devices.
+- Vercel and Supabase remain intentionally unconfigured until the final integration stage.
