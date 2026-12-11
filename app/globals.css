@@ -256,3 +256,21 @@
 .max-membership-note strong{font-size:12px}
 .max-membership-note p{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.9}
 @media(max-width:620px){.max-benefit-grid{grid-template-columns:1fr}.max-benefit-card{padding:12px}}
+
+
+/* EMP Vault catalog navigation and collectible details */
+.vault-series-filter{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.vault-series-filter .chip.selected{border-color:#a99aff;background:color-mix(in srgb,#8b75e8 15%,var(--surface));color:var(--text)}
+.collectible-detail-button{display:flex;align-items:center;justify-content:center;width:100%;gap:5px}
+.collectible-modal{max-width:470px}
+.collectible-modal-art{display:grid;place-items:center;position:relative;min-height:155px;margin:10px 0 15px;border:1px solid #a99aff55;border-radius:16px;background:radial-gradient(circle at 50% 45%,#8b75e855,transparent 58%),linear-gradient(145deg,color-mix(in srgb,#8b75e8 17%,var(--surface)),var(--surface-2))}
+.collectible-modal-art>span{font-size:76px;filter:drop-shadow(0 10px 16px #0004)}
+.collectible-modal-art>small{position:absolute;top:12px;right:12px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:10px}
+.collectible-modal h2{margin:0 0 6px;font-size:20px}
+.collectible-modal>p{color:var(--muted);font-size:12px;line-height:1.8}
+.collectible-metadata{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.collectible-metadata>div{display:grid;gap:5px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.collectible-metadata small{color:var(--muted);font-size:9px}
+.collectible-metadata strong{font-size:11px;overflow-wrap:anywhere}
+.collectible-modal>.primary-btn{width:100%;justify-content:center;margin-top:12px}
+@media(max-width:420px){.collectible-metadata{grid-template-columns:1fr}.collectible-modal{padding:15px}}
