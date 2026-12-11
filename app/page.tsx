@@ -35,7 +35,7 @@ export default function HomePage() {
   const [chatReplyTo, setChatReplyTo] = useState<number | null>(null);
   const [editingChatIndex, setEditingChatIndex] = useState<number | null>(null);
   const [pinnedChatMessages, setPinnedChatMessages] = useState<Record<string, number>>({});
-  const [chatMessages, setChatMessages] = useState<Record<string, {text:string;mine:boolean;time:string}[]>>({
+  const [chatMessages, setChatMessages] = useState<Record<string, {text:string;mine:boolean;time:string;replyTo?:string;edited?:boolean}[]>>({
     "EMP Space": [{text:"أهلًا بك في EMP Space! دي بداية مساحة التواصل الخاصة بك.",mine:false,time:"10:30"}],
     "Tech Hub": [{text:"شفت آخر تحديث؟",mine:false,time:"09:15"}],
     "ملاحظاتي": [{text:"دي مساحة خاصة لتدوين الرسائل لنفسك.",mine:false,time:"أمس"}]
