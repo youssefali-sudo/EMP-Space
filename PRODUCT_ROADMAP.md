@@ -127,3 +127,10 @@ EMP Space is an original communications and social platform combining the broad 
 - Not yet implemented as real services: account authentication, globally unique usernames, server sync, real chats, groups, channel publishing, media uploads, calls, bots, notifications, E2EE, Premium billing, wallet ledger, AI backend and moderation services.
 - Current local prototype data lives in the browser and does not sync between users or devices.
 - Vercel and Supabase remain intentionally unconfigured until the final integration stage.
+
+## Latest prototype progress
+
+- Messaging prototype now includes conversation search, reply, edit/delete for local outgoing messages, and local pinned-message state.
+- Groups prototype includes local group creation, sample membership roles, and a groups navigation screen.
+- Channels prototype includes local channel creation, follow/unfollow controls, a channel switcher, and local channel-post publishing.
+- These features persist in this browser only. Membership, roles, follower counts, publishing, notifications, and message delivery are not server-authoritative until backend integration.
