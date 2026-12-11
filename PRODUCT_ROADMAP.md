@@ -258,3 +258,13 @@ This is the intended product model, not a browser-side simulation.
 - Membership changes are performed through trusted RPCs rather than direct client writes.
 - Channel/group content is readable only by active members in this draft; public discovery exposes public space metadata.
 - This schema is not yet connected to the existing browser-only groups/channels UI and has not been applied to Supabase.
+
+
+### EMP media and attachments schema draft
+
+- Migration draft: `supabase/migrations/0004_emp_media_storage.sql`.
+- Adds media asset metadata (owner, private bucket key, MIME type, byte size, checksum, dimensions/duration, processing status) and attachment links to posts, messages, and group/channel posts.
+- RLS restricts metadata registration to the authenticated owner and attachment creation to the owner of the media and the parent content. Read access follows the parent content's RLS visibility.
+- Client users cannot mark uploads ready or change/delete asset metadata; trusted server-side processing must validate, scan, and update media status.
+- Storage is intentionally private. Create the `emp-media` bucket separately, configure MIME/size limits, and issue short-lived signed URLs only after authorization checks. This migration does not create a bucket or upload endpoint.
+- This is a source draft only. It has not been applied or tested against Supabase. Browser upload UI and media processing are not connected yet.
