@@ -237,3 +237,14 @@ This is the intended product model, not a browser-side simulation.
 - A permanent entitlement record prevents a former owner from re-minting a collectible after selling it.
 - The migration is committed as source code only. It has NOT been run against any Supabase project. Review it, test it in a disposable project, and decide the Apples issuance policy before production use.
 - Membership billing/activation is intentionally not included. Only a trusted admin/payment-verification process may create active membership rows.
+
+
+### EMP social and messaging schema draft
+
+- Migration draft: `supabase/migrations/0002_emp_social_messaging.sql`.
+- Core entities: profiles, follow requests/relationships, posts and replies/quotes, reactions, bookmarks, blocks, reports, conversations, conversation members, and messages with attachment metadata.
+- RLS is enabled with owner/member checks and block-aware profile/post visibility.
+- Direct conversations are opened through `emp_start_direct_conversation`; the RPC checks blocks and serializes creation to avoid duplicate direct threads.
+- Conversation membership writes are intentionally restricted to trusted workflows; messages require the authenticated sender to be a member.
+- This migration does not implement channels, group administration, storage upload policies, realtime delivery, push notifications, message search, or end-to-end encryption.
+- It has not been applied or run against Supabase. Review and test policies with multiple test accounts before connecting the UI.
