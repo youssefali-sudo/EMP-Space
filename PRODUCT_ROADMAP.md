@@ -226,3 +226,14 @@ This is the intended product model, not a browser-side simulation.
 - Apples is an internal platform unit. Its issuance, top-up, redemption, transfer limits, and any cash conversion are separate policy decisions and must not be implied by the UI.
 - Membership price, duration, renewal, cancellation, refund handling, marketplace fee, and collectible retention after expiry must be decided and disclosed before subscriptions or trading are enabled.
 - The client UI must display membership and balances from authenticated server responses only.
+
+
+### EMP Vault / Apples implementation blueprint
+
+- Migration draft: `supabase/migrations/0001_emp_vault_market.sql`.
+- The migration defines the official catalog, Premium Max membership records, one-time per-account collectible entitlements, current ownership, Apples wallets, append-only ledger records, market listings, transactions, and transfer history.
+- Trusted RPCs: `emp_claim_premium_collection`, `emp_create_market_listing`, `emp_cancel_market_listing`, and `emp_buy_market_listing`.
+- Marketplace purchase is one database transaction: lock listing and wallet rows, validate ownership and balance, move Apples, transfer the existing collectible, append ledger and transfer records, and close the listing.
+- A permanent entitlement record prevents a former owner from re-minting a collectible after selling it.
+- The migration is committed as source code only. It has NOT been run against any Supabase project. Review it, test it in a disposable project, and decide the Apples issuance policy before production use.
+- Membership billing/activation is intentionally not included. Only a trusted admin/payment-verification process may create active membership rows.
