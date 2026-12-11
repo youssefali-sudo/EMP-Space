@@ -248,3 +248,13 @@ This is the intended product model, not a browser-side simulation.
 - Conversation membership writes are intentionally restricted to trusted workflows; messages require the authenticated sender to be a member.
 - This migration does not implement channels, group administration, storage upload policies, realtime delivery, push notifications, message search, or end-to-end encryption.
 - It has not been applied or run against Supabase. Review and test policies with multiple test accounts before connecting the UI.
+
+
+### EMP Groups and Channels schema draft
+
+- Migration draft: `supabase/migrations/0003_emp_groups_channels.sql`.
+- Adds public/private groups and channels, membership roles, member-only posts, hashed invite tokens, reports, and join/leave/invite RPCs.
+- Invite tokens are generated server-side, stored only as SHA-256 hashes, may expire, and can have a maximum-use limit.
+- Membership changes are performed through trusted RPCs rather than direct client writes.
+- Channel/group content is readable only by active members in this draft; public discovery exposes public space metadata.
+- This schema is not yet connected to the existing browser-only groups/channels UI and has not been applied to Supabase.
