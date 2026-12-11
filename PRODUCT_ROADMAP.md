@@ -268,3 +268,15 @@ This is the intended product model, not a browser-side simulation.
 - Client users cannot mark uploads ready or change/delete asset metadata; trusted server-side processing must validate, scan, and update media status.
 - Storage is intentionally private. Create the `emp-media` bucket separately, configure MIME/size limits, and issue short-lived signed URLs only after authorization checks. This migration does not create a bucket or upload endpoint.
 - This is a source draft only. It has not been applied or tested against Supabase. Browser upload UI and media processing are not connected yet.
+
+
+## Native app packaging progress
+
+- The master EMP app icon at `public/emp-icon.svg` has been refreshed with an original EMP monogram/orbit mark.
+- Next.js is configured for static export so one web build can be shared by mobile and desktop shells.
+- Capacitor configuration and scripts are in place for Android packaging.
+- Tauri 2 desktop configuration and Rust entry points are in place for Windows/macOS packaging.
+- `.github/workflows/app-builds.yml` defines CI jobs for Android debug APK, Windows installers, and an unsigned macOS DMG.
+- `APP_PACKAGING.md` documents build commands and release limitations.
+- These are packaging sources and CI definitions, not proof that binaries have successfully built. Inspect successful workflow artifacts and test on actual devices before calling the apps ready.
+- Android push notifications, deep links, media permissions, offline sync, and signed store release remain future work. macOS signing/notarization is not configured.
