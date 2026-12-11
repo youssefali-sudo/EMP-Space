@@ -128,3 +128,18 @@
 .channel-post p{font-size:13px;line-height:1.9;white-space:pre-wrap}
 .channel-post small{font-size:9px;color:var(--muted)}
 @media(max-width:760px){.creation-form{grid-template-columns:1fr}.channel-layout{grid-template-columns:1fr}.channel-layout>.side-card:first-child{max-height:220px;overflow:auto}}
+
+/* Social graph and feed controls */
+.feed-switcher{display:flex;gap:7px;padding:6px;margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:13px}
+.feed-switch{flex:1;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.feed-switch.active{background:var(--surface-2);color:var(--text);box-shadow:0 1px 5px #00000012}
+.follow-suggestions{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:13px;margin:0 0 15px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.follow-suggestions>div:first-child{min-width:125px;display:grid;gap:5px}
+.follow-suggestions>div:first-child strong{font-size:12px}
+.follow-suggestions>div:first-child small{font-size:9px;color:var(--muted);line-height:1.5}
+.follow-person{display:flex;align-items:center;gap:8px;min-width:175px;padding:8px;border:1px solid var(--line);border-radius:11px}
+.follow-person>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.follow-person strong{font-size:10px;white-space:nowrap}
+.follow-person small{font-size:9px;color:var(--muted)}
+.follow-person .chip{font-size:10px;padding:6px 8px}
+@media(max-width:620px){.follow-suggestions{align-items:stretch}.follow-suggestions>div:first-child{min-width:105px}.follow-person{min-width:155px}}
