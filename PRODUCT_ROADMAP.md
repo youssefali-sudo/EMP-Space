@@ -215,3 +215,14 @@ This is the intended product model, not a browser-side simulation.
 - The web app now defines the Premium Max, Vault, and Market product surfaces and the official collectible catalog.
 - No membership entitlement, wallet balance, ownership, listing, or purchase is fabricated in the browser.
 - Marketplace writes remain unavailable until the Supabase schema, RLS policies, and trusted transaction RPC/server action are implemented and tested.
+
+
+### Premium Max product rules
+
+- Premium Max is a named membership tier, not a cosmetic profile toggle.
+- A valid server-side entitlement unlocks the complete EMP Vault catalog and the marketplace seller capability.
+- Catalog membership and individual ownership are distinct concepts: membership grants the included collection according to the published issuance policy; ownership rows track each collectible instance and its current holder.
+- A marketplace sale transfers the existing ownership instance. It never duplicates a collectible.
+- Apples is an internal platform unit. Its issuance, top-up, redemption, transfer limits, and any cash conversion are separate policy decisions and must not be implied by the UI.
+- Membership price, duration, renewal, cancellation, refund handling, marketplace fee, and collectible retention after expiry must be decided and disclosed before subscriptions or trading are enabled.
+- The client UI must display membership and balances from authenticated server responses only.
