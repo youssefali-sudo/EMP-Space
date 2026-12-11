@@ -134,3 +134,35 @@ EMP Space is an original communications and social platform combining the broad 
 - Groups prototype includes local group creation, sample membership roles, and a groups navigation screen.
 - Channels prototype includes local channel creation, follow/unfollow controls, a channel switcher, and local channel-post publishing.
 - These features persist in this browser only. Membership, roles, follower counts, publishing, notifications, and message delivery are not server-authoritative until backend integration.
+
+## Social network prototype progress
+
+- Feed modes: For You, Following, and Latest.
+- Local follow/unfollow controls for suggested accounts.
+- Local repost tracking and quote-post composer shortcut.
+- Follow state and repost state are saved in browser storage.
+- These controls are prototypes; follow graphs, feed ranking, repost reach, and quote publishing need server-side accounts and database integration.
+
+## Multi-platform delivery targets
+
+The product is being prepared as one shared application experience with platform-specific packaging:
+
+1. **Web / PWA:** Next.js web app, installable manifest, app icon, standalone display metadata.
+2. **Android APK:** package the web experience with Capacitor after authentication, routing, media permissions, deep links, and push-notification behavior are ready. Build and sign release APK/AAB using Android tooling/CI.
+3. **Windows:** package a desktop build with Tauri 2 (preferred lightweight desktop shell) and produce signed installer artifacts such as MSI/EXE.
+4. **macOS:** package the same desktop experience with Tauri 2 and produce a signed/notarized DMG; macOS signing requires Apple developer credentials.
+5. **Shared services:** one backend/API, account identity, synchronized data, secure session handling, and platform-aware notifications. Do not use separate local-only data stores as the production source of truth.
+
+### Packaging readiness rules
+
+- Keep platform-specific code behind small adapters (push, file picker, share sheet, deep links, secure storage).
+- Use responsive layouts and touch-friendly controls across phone, tablet, and desktop.
+- Add install/update version checks and release notes before distributing native builds.
+- Test account sign-in, session refresh, file upload/download, notifications, deep links, and logout on each platform.
+- Never claim an APK, Windows installer, or macOS DMG exists until an actual build artifact has been generated, tested, and signed as required.
+
+### Current packaging status
+
+- PWA manifest and original SVG app icon have been added.
+- This makes the web app install metadata available; it does **not** mean native APK/EXE/DMG files have been built.
+- Capacitor and Tauri wrappers, native permissions, signing, store distribution, and automatic native-app updates remain future tasks.
