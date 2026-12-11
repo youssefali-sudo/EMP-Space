@@ -176,3 +176,11 @@ The product is being prepared as one shared application experience with platform
 - PWA manifest and original SVG app icon have been added.
 - This makes the web app install metadata available; it does **not** mean native APK/EXE/DMG files have been built.
 - Capacitor and Tauri wrappers, native permissions, signing, store distribution, and automatic native-app updates remain future tasks.
+
+
+## EMP Vault collectibles prototype
+
+- Added a dedicated EMP Vault screen with a starter collection of original digital collectibles, rarity labels, level progression, and a featured-item selector.
+- Added a local fragment balance and upgrade costs that increase with each level; progression and collection state persist in this browser.
+- Added a clear non-financial prototype notice: collectibles and fragments have no cash value, cannot be sold or transferred, and are not blockchain assets.
+- Not implemented: minting, ownership verification, marketplace, transfers, paid packs, token conversion, or cross-device sync. Those require backend ownership records, security review, and legal/product review before any real-value feature is considered.
