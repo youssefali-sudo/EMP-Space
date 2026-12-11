@@ -135,6 +135,17 @@ as $$
   );
 $$;
 
+create or replace function public.emp_is_conversation_member(p_conversation uuid)
+returns boolean
+language sql stable security definer
+set search_path=public
+as $
+  select exists (
+    select 1 from public.emp_conversation_members m
+    where m.conversation_id=p_conversation and m.user_id=auth.uid()
+  );
+$;
+
 alter table public.emp_profiles enable row level security;
 alter table public.emp_follows enable row level security;
 alter table public.emp_posts enable row level security;
@@ -235,23 +246,18 @@ for delete to authenticated using (blocker_id=auth.uid());
 
 drop policy if exists "read conversations if member" on public.emp_conversations;
 create policy "read conversations if member" on public.emp_conversations
-for select to authenticated using (exists(select 1 from public.emp_conversation_members m where m.conversation_id=id and m.user_id=auth.uid()));
-drop policy if exists "create conversation as self" on public.emp_conversations;
-create policy "create conversation as self" on public.emp_conversations
-for insert to authenticated with check (created_by=auth.uid());
-
+for select to authenticated using (public.emp_is_conversation_member(id));
 drop policy if exists "read own memberships in conversations" on public.emp_conversation_members;
 create policy "read own memberships in conversations" on public.emp_conversation_members
 for select to authenticated using (
-  user_id=auth.uid() or exists(select 1 from public.emp_conversation_members mine
-    where mine.conversation_id=conversation_id and mine.user_id=auth.uid())
+  user_id=auth.uid() or public.emp_is_conversation_member(conversation_id)
 );
 -- Membership inserts are intentionally restricted to trusted RPCs/admin workflows.
 
 drop policy if exists "read messages as conversation member" on public.emp_messages;
 create policy "read messages as conversation member" on public.emp_messages
 for select to authenticated using (
-  exists(select 1 from public.emp_conversation_members m where m.conversation_id=conversation_id and m.user_id=auth.uid())
+  public.emp_is_conversation_member(conversation_id)
 );
 drop policy if exists "send messages as self" on public.emp_messages;
 create policy "send messages as self" on public.emp_messages
@@ -292,6 +298,10 @@ begin
     raise exception 'conversation_not_allowed';
   end if;
 
+  perform pg_advisory_xact_lock(hashtextextended(
+    least(v_me::text,p_other_user::text)||':'||greatest(v_me::text,p_other_user::text),0
+  ));
+
   select c.id into v_conversation
   from public.emp_conversations c
   where c.kind='direct'
@@ -311,6 +321,8 @@ $$;
 
 revoke all on function public.emp_is_blocked(uuid) from public,anon;
 grant execute on function public.emp_is_blocked(uuid) to authenticated;
+revoke all on function public.emp_is_conversation_member(uuid) from public,anon;
+grant execute on function public.emp_is_conversation_member(uuid) to authenticated;
 revoke all on function public.emp_start_direct_conversation(uuid) from public,anon;
 grant execute on function public.emp_start_direct_conversation(uuid) to authenticated;
 
